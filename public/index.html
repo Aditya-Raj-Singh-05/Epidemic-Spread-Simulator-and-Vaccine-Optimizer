@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epidemic Spread & Vaccination Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div id="network-container"></div>
+        <div id="ui-panel">
+            <h1>Epidemic Simulator</h1>
+            <div class="stats-box">
+                <p>Nodes: <span id="stat-nodes">-</span></p>
+                <p>Edges: <span id="stat-edges">-</span></p>
+                <p>Best Strategy: <span id="stat-strategy">-</span></p>
+            </div>
+            
+            <div class="controls">
+                <button id="btn-load">Reload Data</button>
+                <button id="btn-reset">Reset Graph</button>
+                <div class="divider"></div>
+                <div style="margin: 4px 0;">
+                    <label style="font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 6px;">Simulation Speed (ms per day):</label>
+                    <input type="range" id="speed-slider" min="50" max="1500" value="600" style="width: 100%;">
+                </div>
+                <div class="divider"></div>
+                <button id="btn-simulate-base" class="danger">Simulate (No Vaccine)</button>
+                <button id="btn-sim-random">Simulate Random</button>
+                <button id="btn-sim-greedy">Simulate Greedy</button>
+                <button id="btn-sim-dp">Simulate DP</button>
+                <button id="btn-sim-ga">Simulate Genetic Algo</button>
+                <div class="divider"></div>
+                <button id="btn-simulate-all" style="background: rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.5); color: #c4b5fd;">🏆 Prove Best Algorithm (Auto-Compare)</button>
+            </div>
+
+            <div class="legend">
+                <h3>Visualization Legend</h3>
+                <div class="legend-item"><div class="color-box healthy"></div> <span><strong>Susceptible (Green):</strong> Healthy nodes.</span></div>
+                <div class="legend-item"><div class="color-box infected"></div> <span><strong>Infected (Red):</strong> Currently spreading disease.</span></div>
+                <div class="legend-item"><div class="color-box immune"></div> <span><strong>Immune (Blue):</strong> Vaccinated/Protected.</span></div>
+                <div class="legend-item"><div class="line-box"></div> <span><strong>Edges:</strong> Transmission pathways.</span></div>
+            </div>
+            
+            <div id="simulation-status">Status: Waiting</div>
+        </div>
+        <div id="insight-panel" class="">
+            <h3 id="insight-title">Algorithm Insight</h3>
+            <p id="insight-desc">Select a strategy to see how it works.</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
